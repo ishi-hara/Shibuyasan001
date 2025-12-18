@@ -1,21 +1,108 @@
-```txt
-npm install
-npm run dev
+# 夢のまち - AIと一緒にまちをえがこう
+
+## プロジェクト概要
+- **名前**: 夢のまち
+- **目的**: ユーザーがAIと対話しながら、理想のまちを描くインタラクティブなWebアプリケーション
+- **主な特徴**: 
+  - スマートフォン最優先のUI/UX設計
+  - 説明なしで即体験に入れるシンプルなLP画面
+  - 1タップでチャット画面へ遷移
+
+## 公開URL
+- **開発環境**: https://3000-i95ghjoie9q0hlhe2ebj6-b9b802c4.sandbox.novita.ai
+- **本番環境**: （未デプロイ）
+- **GitHub**: （未設定）
+
+## 現在完成している機能
+✅ **LP画面（入口）**
+  - スマートフォン縦画面最適化
+  - レスポンシブデザイン（PC表示でも崩れない）
+  - キャッチコピー: 「AIと一緒に、夢のまちをえがこう。」
+  - 「はじめる」ボタン（1タップで/chatへ遷移）
+  - タップアニメーション対応
+
+✅ **ルーティング**
+  - `/` - LP画面
+  - `/chat` - チャット画面（仮実装）
+
+## 機能URIサマリー
+| パス | メソッド | 説明 | 状態 |
+|------|----------|------|------|
+| `/` | GET | LP画面（入口） | ✅ 完成 |
+| `/chat` | GET | チャット画面 | 🚧 仮実装 |
+
+## データアーキテクチャ
+- **データモデル**: （未実装）
+- **ストレージサービス**: （未実装）
+- **データフロー**: （未実装）
+
+## 未実装の機能
+- ❌ チャット画面の本格実装
+  - ユーザー入力フィールド
+  - AIとの対話機能
+  - メッセージ表示UI
+- ❌ AI統合（OpenAI API等）
+- ❌ まちの描画・可視化機能
+- ❌ データ永続化（D1/KV/R2）
+- ❌ 初回訪問フラグ管理（localStorage）
+
+## 推奨される次のステップ
+1. **チャット画面の実装**
+   - 入力フィールドとメッセージ表示エリアの構築
+   - スマホ対応のチャットUI設計
+   - 送信ボタンとエンター送信対応
+
+2. **AI統合**
+   - OpenAI API（または他のLLM）との連携
+   - 環境変数管理（.dev.vars）
+   - APIルート実装（/api/chat）
+
+3. **描画機能の検討**
+   - Canvas APIまたはSVGを使った可視化
+   - AIからの応答をビジュアル化する方法の設計
+
+4. **データ永続化**
+   - Cloudflare D1でユーザーセッション管理
+   - 会話履歴の保存
+
+## ユーザーガイド
+1. **LP画面を開く**: ブラウザで公開URLにアクセス
+2. **「はじめる」をタップ**: チャット画面へ即遷移
+3. **チャット画面**: （次のステップで実装予定）
+
+## 技術スタック
+- **フレームワーク**: Hono v4.11.1
+- **ランタイム**: Cloudflare Workers
+- **ビルドツール**: Vite v6.3.5
+- **デプロイ**: Cloudflare Pages
+- **スタイリング**: カスタムCSS（レスポンシブ対応）
+- **開発環境**: PM2（プロセス管理）
+
+## デプロイ状況
+- **プラットフォーム**: Cloudflare Pages
+- **ステータス**: 🟡 開発中
+- **最終更新**: 2025-12-18
+
+## ローカル開発
+```bash
+# ビルド
+npm run build
+
+# 開発サーバー起動（PM2）
+pm2 start ecosystem.config.cjs
+
+# ログ確認
+pm2 logs webapp --nostream
+
+# サーバー停止
+pm2 delete webapp
+
+# ポートクリーンアップ
+npm run clean-port
 ```
 
-```txt
-npm run deploy
-```
-
-[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
-
-```txt
-npm run cf-typegen
-```
-
-Pass the `CloudflareBindings` as generics when instantiation `Hono`:
-
-```ts
-// src/index.ts
-const app = new Hono<{ Bindings: CloudflareBindings }>()
+## 本番デプロイ
+```bash
+# Cloudflare Pagesへデプロイ
+npm run deploy:prod
 ```
