@@ -83,24 +83,290 @@ html, body {
 }
 
 /* ============================================
-   チャット画面（仮実装）
+   チャット画面（LINE風）
    ============================================ */
-.chat-container {
+.chat-page {
   width: 100%;
   height: 100vh;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  background: #f0f0f0;
+  overflow: hidden;
+}
+
+/* ヘッダー */
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #667eea;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.header-back {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.header-reset {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px;
+  opacity: 0.9;
+}
+
+.header-back:active,
+.header-reset:active {
+  opacity: 0.6;
+}
+
+/* チャットログエリア */
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+/* メッセージ吹き出し */
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: messageSlideIn 0.3s ease-out;
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.bot {
+  justify-content: flex-start;
+}
+
+.message.user {
+  justify-content: flex-end;
+}
+
+.message-bubble {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.message.bot .message-bubble {
+  background: white;
+  color: #333;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.message.user .message-bubble {
+  background: #a0d8a0;
+  color: #333;
+  border-bottom-right-radius: 4px;
+}
+
+/* 入力エリア（下部固定） */
+.chat-input-area {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  background: white;
+  border-top: 1px solid #ddd;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* テキスト入力 */
+.input-text-container {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.input-text {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: none;
+  max-height: 100px;
+  min-height: 44px;
+}
+
+.input-text:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.input-send-btn {
+  min-width: 48px;
+  min-height: 48px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.input-send-btn:active {
+  transform: scale(0.95);
+  background: #5568d3;
+}
+
+.input-send-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* ボタン選択 */
+.input-buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-option-btn {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 20px;
+  background: white;
+  color: #333;
+  border: 2px solid #667eea;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.input-option-btn:hover {
+  background: #f0f4ff;
+}
+
+.input-option-btn:active {
+  transform: scale(0.98);
+  background: #667eea;
+  color: white;
+}
+
+/* 補助ボタン（スキップなど） */
+.input-skip-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: transparent;
+  color: #999;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.input-skip-btn:active {
   background: #f5f5f5;
 }
 
-.chat-container h2 {
-  font-size: 24px;
-  margin-bottom: 16px;
-  color: #333;
+/* 生成ボタン（最終ステップ） */
+.input-generate-btn {
+  width: 100%;
+  min-height: 56px;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s;
+  letter-spacing: 0.05em;
 }
 
-.chat-container p {
-  font-size: 16px;
-  color: #666;
+.input-generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+}
+
+.input-generate-btn:active {
+  transform: scale(0.98);
+}
+
+/* ============================================
+   ローディング画面
+   ============================================ */
+.loading-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.loading-content {
+  text-align: center;
+  color: white;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 24px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
 /* ============================================
